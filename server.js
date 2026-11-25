@@ -776,7 +776,8 @@ async function app(req, res) {
     }
     // Cursos, área del alumno, registro y pagos
     if (await C.handle(req, res, url, user, { send, redirect, json, readForm, readBody, startSession })) return;
-    if (url.pathname === '/admin' || url.pathname === '/admin/') {
+    // Panel anterior: se sirve en /admin/clasico mientras dura la migración (y en /admin si React no está compilado)
+    if (url.pathname === '/admin' || url.pathname === '/admin/' || url.pathname === '/admin/clasico') {
       if (!user) return redirect(res, '/login?redirect_to=/admin');
       return serveStatic(res, PUBLIC_DIR, 'admin.html') || send(res, 500, 'Falta admin.html');
     }
@@ -814,7 +815,7 @@ globalThis.__teducas = { D, U, S, C, T, TB, DEV, P: require('./lib/payments'), c
 
 // React sirve las páginas (GET). Los formularios (POST), la API, los webhooks, los archivos y las
 // secciones aún no migradas siguen en el código anterior. Esta lista se irá vaciando con la migración.
-const LEGACY_ONLY = /^\/(admin|login|logout|install|feed|preview|builder-frame|assets|uploads|api|pagos|webhooks|dev-login|favicon\.ico)(\/|$)/;
+const LEGACY_ONLY = /^\/(admin\/clasico|login|logout|install|feed|preview|builder-frame|assets|uploads|api|pagos|webhooks|dev-login|favicon\.ico)(\/|$)/;
 let nextHandle = null;
 function servedByReact(req) {
   const p = req.url.split('?')[0];
