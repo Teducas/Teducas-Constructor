@@ -1,0 +1,73 @@
+/* Teducas Builder — ayudas visuales dentro del lienzo de edición */
+.tb-editing a { cursor: default; }
+.tb-editing .tb-anim { opacity: 1; transform: none; }
+#tb-root { min-height: 60vh; }
+.tb-editing [contenteditable="true"] { outline: none; cursor: text; }
+.tb-editing [contenteditable="true"]:focus { box-shadow: 0 0 0 1px rgba(252,182,6,.5); border-radius: 4px; }
+
+/* Contornos */
+.tb-editing .tb-section { outline: 0 dashed transparent; outline-offset: -2px; }
+.tb-editing .tb-section:hover { outline: 2px dashed rgba(80,16,131,.9); }
+.tb-editing .tb-col { outline-offset: -1px; min-height: 60px; }
+.tb-editing .tb-section:hover .tb-col { outline: 1px dashed rgba(255,255,255,.18); }
+.tb-editing .tb-widget { outline-offset: 3px; border-radius: 2px; }
+.tb-editing .tb-widget:hover { outline: 1px solid rgba(252,182,6,.65); }
+.tb-editing .tbe-selected.tb-widget { outline: 2px solid #FCB606 !important; }
+.tb-editing .tbe-selected.tb-col { outline: 2px solid #FA6701 !important; }
+.tb-editing .tbe-selected.tb-section { outline: 3px solid #A855F7 !important; }
+
+/* Barras de herramientas */
+.tbe-bar { position: absolute; z-index: 30; display: none; align-items: center; gap: 1px; font: 600 11px/1 "Poppins", system-ui, sans-serif; border-radius: 9px; padding: 3px; box-shadow: 0 8px 20px rgba(0,0,0,.35); white-space: nowrap; user-select: none; }
+.tbe-bar button, .tbe-bar .tbe-handle { display: inline-flex; align-items: center; gap: 4px; height: 24px; min-width: 24px; justify-content: center; padding: 0 5px; border: 0; background: none; color: inherit; border-radius: 6px; cursor: pointer; font: inherit; }
+.tbe-bar button:hover, .tbe-bar .tbe-handle:hover { background: rgba(0,0,0,.18); }
+.tbe-bar svg { width: 14px; height: 14px; }
+.tbe-label { padding: 0 6px; }
+.tbe-handle { cursor: grab !important; } .tbe-handle:active { cursor: grabbing !important; }
+.tbe-w-bar { top: -30px; right: -4px; background: #FCB606; color: #000; }
+.tb-widget:hover > .tbe-w-bar, .tbe-selected > .tbe-w-bar { display: inline-flex; }
+.tbe-sec-bar { top: 0; left: 50%; transform: translate(-50%, -2px); border-radius: 0 0 12px 12px; background: #501083; color: #fff; padding: 3px 6px 4px; }
+.tb-section:hover > .tbe-sec-bar, .tbe-selected > .tbe-sec-bar { display: inline-flex; }
+.tbe-col-bar { top: 4px; left: 4px; background: #FA6701; color: #000; }
+.tb-col:hover > .tbe-col-bar, .tbe-selected > .tbe-col-bar { display: inline-flex; }
+.tb-section:first-child > .tbe-sec-bar { transform: translate(-50%, 0); }
+
+/* Columna vacía */
+.tbe-empty { flex: 1; min-height: 110px; display: grid; place-items: center; align-content: center; gap: 8px; border: 2px dashed rgba(255,255,255,.2); border-radius: 14px; color: rgba(255,255,255,.55); font: 500 13px "Poppins", sans-serif; text-align: center; padding: 16px; }
+.tb-section[style*="background-color: #F"] .tbe-empty, .tb-section[style*="background-color:#F"] .tbe-empty, .tb-section[style*="background-color:#f"] .tbe-empty { border-color: rgba(0,0,0,.2); color: rgba(0,0,0,.5); }
+.tbe-empty button { width: 38px; height: 38px; border-radius: 12px; border: 0; background: #FCB606; color: #000; font-size: 22px; font-weight: 600; cursor: pointer; }
+.tbe-empty button:hover { transform: scale(1.08); }
+
+/* Marcadores de posición */
+.tbe-placeholder { display: grid; gap: 4px; place-items: center; text-align: center; padding: 34px 16px; border: 2px dashed rgba(255,255,255,.25); border-radius: 14px; font: 13px "Poppins", sans-serif; color: rgba(255,255,255,.6); }
+.tbe-placeholder b { color: #FCB606; font-size: 15px; }
+.tbe-shield { position: absolute; inset: 0; z-index: 2; }
+.tb-html { position: relative; min-height: 30px; }
+
+/* Zona para añadir secciones */
+.tbe-add-zone { margin: 34px auto 60px; max-width: 1150px; border: 2px dashed rgba(255,255,255,.18); border-radius: 22px; padding: 36px 20px; text-align: center; font: 13px "Poppins", sans-serif; color: rgba(255,255,255,.55); transition: border-color .15s, background .15s; }
+.tbe-add-zone.tbe-over { border-color: #FCB606; background: rgba(252,182,6,.07); }
+.tbe-add-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.tbe-add-btns button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; border: 0; cursor: pointer; font: 600 14px "Poppins", sans-serif; }
+.tbe-add-btns .tbe-primary { background: #FCB606; color: #000; }
+.tbe-add-btns .tbe-secondary { background: #262727; color: #fff; }
+.tbe-add-btns button:hover { transform: translateY(-1px); }
+.tbe-structs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 6px 0 14px; }
+.tbe-structs button { width: 92px; height: 52px; display: flex; gap: 4px; padding: 7px; border-radius: 10px; border: 1px solid #333; background: #1E1E1E; cursor: pointer; }
+.tbe-structs button:hover { border-color: #FCB606; }
+.tbe-structs i { display: block; height: 100%; border-radius: 4px; background: #555; }
+.tbe-structs button:hover i { background: #FCB606; }
+.tbe-empty-page { text-align: center; padding: 70px 20px 10px; font: 15px "Poppins", sans-serif; color: rgba(255,255,255,.65); }
+.tbe-empty-page h2 { font: 700 34px "Lora", serif; color: #fff; margin: 0 0 8px; }
+
+/* Indicador de soltar */
+.tbe-drop-line { position: absolute; z-index: 999; height: 4px; border-radius: 4px; background: #FCB606; box-shadow: 0 0 0 3px rgba(252,182,6,.25); pointer-events: none; display: none; }
+.tbe-drop-line::before { content: ""; position: absolute; left: -5px; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: #FCB606; }
+.tbe-dragging { opacity: .35; }
+
+/* Ayudas de edición legibles en modo claro */
+:root[data-theme="light"] .tbe-empty, :root[data-theme="light"] .tbe-placeholder, :root[data-theme="light"] .tbe-add-zone { border-color: rgba(0,0,0,.18); color: rgba(0,0,0,.55); }
+:root[data-theme="light"] .tbe-empty-page { color: rgba(0,0,0,.6); }
+:root[data-theme="light"] .tbe-empty-page h2 { color: #111212; }
+.tb-on-dark .tbe-empty, .tb-on-dark .tbe-placeholder { border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.55); }
+.tb-on-light .tbe-empty, .tb-on-light .tbe-placeholder { border-color: rgba(0,0,0,.18); color: rgba(0,0,0,.55); }
+:root[data-theme="light"] .tb-editing .tb-section:hover .tb-col { outline-color: rgba(0,0,0,.15); }

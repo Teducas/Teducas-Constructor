@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "prensa",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--disable-warning=ExperimentalWarning", "server.js"],
+      "port": 8080
+    },
+    {
+      "name": "teducas-pagos-simulados",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/dev-simulado.js"],
+      "port": 8080
+    }
+  ]
+}

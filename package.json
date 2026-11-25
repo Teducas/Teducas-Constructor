@@ -1,0 +1,15 @@
+{
+  "name": "teducas-studio",
+  "version": "0.3.0",
+  "description": "Teducas Studio: gestor de contenidos con constructor visual, cursos y pagos con Stripe y Square. Sin dependencias.",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev:simulado": "node scripts/dev-simulado.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/",
+    "perf": "node --disable-warning=ExperimentalWarning tests/perf.js",
+    "reset": "node -e \"require('fs').rmSync('data',{recursive:true,force:true});require('fs').rmSync('uploads',{recursive:true,force:true});console.log('Datos borrados')\""
+  }
+}

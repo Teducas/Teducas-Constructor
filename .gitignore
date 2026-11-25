@@ -1,0 +1,18 @@
+# Datos de cada instalación (base de datos, clave maestra, archivos subidos)
+data/
+uploads/
+
+# Secretos y credenciales
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+seed.example.json
+
+# Dependencias y sistema
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
