@@ -104,19 +104,21 @@ export function Pager({ page, pages, total, href }: { page: number; pages: numbe
     </div>
   );
 }
-export function Modal({ title, onClose, children, footer, wide = false }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
+export function Modal({ title, onClose, children, footer, tools, wide = false }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; tools?: ReactNode; wide?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); closeRef.current(); } };
     document.addEventListener('keydown', onKey, true);
     setTimeout(() => (box.current?.querySelector<HTMLElement>('.modal-body input, .modal-body select, .modal-body button, [data-close]'))?.focus(), 0);
     return () => { document.removeEventListener('keydown', onKey, true); prev?.focus?.(); };
-  }, [onClose]);
+  }, []);
   return (
     <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={box} className={`modal${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
-        <header><h2>{title}</h2><div className="modal-tools"><button className="icon-btn" data-close aria-label="Cerrar" onClick={onClose}><Icon name="close" /></button></div></header>
+        <header><h2>{title}</h2><div className="modal-tools">{tools}<button className="icon-btn" data-close aria-label="Cerrar" onClick={onClose}><Icon name="close" /></button></div></header>
         <div className="modal-body">{children}</div>{footer && <footer>{footer}</footer>}
       </div>
     </div>
@@ -130,6 +132,22 @@ export function useChecks() {
     all: (ids: number[]) => ({ checked: ids.length > 0 && ids.every((id) => checked.includes(id)), onChange: (e: React.ChangeEvent<HTMLInputElement>) => setChecked(e.target.checked ? ids : []) }),
     one: (id: number) => ({ checked: checked.includes(id), onChange: (e: React.ChangeEvent<HTMLInputElement>) => setChecked((c) => (e.target.checked ? [...c, id] : c.filter((x) => x !== id))) }),
   };
+}
+// Avisa antes de salir de una pantalla con cambios sin guardar (enlaces del panel y cierre de pestaña)
+export function useUnsavedGuard(dirty: boolean) {
+  useEffect(() => {
+    if (!dirty) return;
+    const msg = 'Hay cambios sin guardar. ¿Seguro que quieres salir de esta pantalla?';
+    const onBefore = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!a || a.target === '_blank' || e.defaultPrevented || a.getAttribute('href')?.startsWith('#')) return;
+      if (!confirm(msg)) { e.preventDefault(); e.stopPropagation(); }
+    };
+    window.addEventListener('beforeunload', onBefore);
+    document.addEventListener('click', onClick, true);
+    return () => { window.removeEventListener('beforeunload', onBefore); document.removeEventListener('click', onClick, true); };
+  }, [dirty]);
 }
 export function useDocumentTitle(title: string) {
   const { me } = useMe();

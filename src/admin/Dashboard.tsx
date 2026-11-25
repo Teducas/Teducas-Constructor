@@ -52,15 +52,15 @@ export function Dashboard({ welcomeParam }: { welcomeParam: boolean }) {
         {can('edit_pages') && <Tile href="/admin/pages" n={d.pages} label={d.pages === 1 ? 'página' : 'páginas'} icon="pages" />}
         <Tile href={can('moderate_comments') ? '/admin/comments' : '/'} n={d.comments} label="comentarios" icon="comments" />
         {can('moderate_comments') && <Tile href="/admin/comments?status=pending" n={d.pending} label="por revisar" icon="bell" hl={d.pending > 0} />}
-        {can('upload') && <Tile href={legacy('/media')} n={d.media} label={d.media === 1 ? 'archivo' : 'archivos'} icon="media" />}
+        {can('upload') && <Tile href="/admin/media" n={d.media} label={d.media === 1 ? 'archivo' : 'archivos'} icon="media" />}
       </div>
       {welcome && (
         <section className="welcome-panel">
           <div className="welcome-head"><div><p className="eyebrow">Primeros pasos</p><h2>Deja tu sitio listo en tres pasos</h2></div><button className="button-link" onClick={hideWelcome}>Ocultar</button></div>
           <ol className="welcome-cols">
             <li><span className="step">1</span><h3>Escribe tu primera publicación</h3><p>Combina texto, imágenes, citas y botones con el editor por bloques.</p><a className="button button-primary" href={legacy('/post-new')}>Empezar a escribir</a></li>
-            <li><span className="step">2</span><h3>Dale tu estilo</h3><p>Ajusta nombre, color y estructura con vista previa en directo.</p><a className="button" href={legacy('/customize')}>Abrir el estudio</a></li>
-            <li><span className="step">3</span><h3>Ordena la navegación</h3><p>Crea páginas como «Cursos» o «Contacto» y colócalas en el menú.</p><a className="button" href={legacy('/menus')}>Editar navegación</a></li>
+            <li><span className="step">2</span><h3>Dale tu estilo</h3><p>Ajusta nombre, color y estructura con vista previa en directo.</p><a className="button" href="/admin/customize">Abrir el estudio</a></li>
+            <li><span className="step">3</span><h3>Ordena la navegación</h3><p>Crea páginas como «Cursos» o «Contacto» y colócalas en el menú.</p><a className="button" href="/admin/menus">Editar navegación</a></li>
           </ol>
         </section>
       )}

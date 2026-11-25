@@ -10,16 +10,17 @@ export const NAV: NavItem[] = [
   { id: 'dashboard', group: 'Contenido', label: 'Inicio', icon: 'dashboard', sub: [['Inicio', '/admin']] },
   { id: 'posts', group: 'Contenido', label: 'Publicaciones', icon: 'posts', cap: 'edit_posts', sub: [['Todas', '/admin/posts'], ['Nueva publicación', legacy('/post-new')], ['Categorías', '/admin/categories', 'manage_terms'], ['Etiquetas', '/admin/tags', 'manage_terms']] },
   { id: 'pages', group: 'Contenido', label: 'Páginas', icon: 'pages', cap: 'edit_pages', sub: [['Todas', '/admin/pages'], ['Nueva página', legacy('/builder-new')]] },
-  { id: 'courses', group: 'Contenido', label: 'Cursos', icon: 'course', cap: 'manage_courses', sub: [['Todos los cursos', legacy('/courses')], ['Nuevo curso', legacy('/course-new')], ['Ventas', legacy('/orders')]] },
-  { id: 'media', group: 'Contenido', label: 'Biblioteca', icon: 'media', cap: 'upload', sub: [['Todos los archivos', legacy('/media')], ['Subir archivos', legacy('/media?upload=1')]] },
+  { id: 'courses', group: 'Contenido', label: 'Cursos', icon: 'course', cap: 'manage_courses', sub: [['Todos los cursos', '/admin/courses'], ['Nuevo curso', '/admin/courses/new'], ['Ventas', '/admin/orders']] },
+  { id: 'media', group: 'Contenido', label: 'Biblioteca', icon: 'media', cap: 'upload', sub: [['Todos los archivos', '/admin/media'], ['Subir archivos', '/admin/media?upload=1']] },
   { id: 'comments', group: 'Contenido', label: 'Comentarios', icon: 'comments', cap: 'moderate_comments', sub: [['Comentarios', '/admin/comments']] },
-  { id: 'appearance', group: 'Sitio', label: 'Diseño', icon: 'appearance', cap: 'manage_options', sub: [['Estudio de diseño', legacy('/customize')], ['Navegación', legacy('/menus')]] },
+  { id: 'appearance', group: 'Sitio', label: 'Diseño', icon: 'appearance', cap: 'manage_options', sub: [['Estudio de diseño', '/admin/customize'], ['Navegación', '/admin/menus']] },
   { id: 'users', group: 'Sitio', label: 'Equipo', icon: 'users', cap: 'manage_users', sub: [['Miembros', '/admin/users'], ['Invitar miembro', '/admin/users/new'], ['Mi perfil', '/admin/profile']] },
   { id: 'profile', group: 'Sitio', label: 'Mi perfil', icon: 'profile', notCap: 'manage_users', sub: [['Mi perfil', '/admin/profile']] },
-  { id: 'settings', group: 'Sitio', label: 'Configuración', icon: 'settings', cap: 'manage_options', sub: [['General', '/admin/settings/general'], ['Lectura', '/admin/settings/reading'], ['Comentarios', '/admin/settings/discussion'], ['Pagos', legacy('/settings/payments'), 'manage_payments']] },
+  { id: 'settings', group: 'Sitio', label: 'Configuración', icon: 'settings', cap: 'manage_options', sub: [['General', '/admin/settings/general'], ['Lectura', '/admin/settings/reading'], ['Comentarios', '/admin/settings/discussion'], ['Pagos', '/admin/settings/payments', 'manage_payments']] },
 ];
 const SECTION_OF: [RegExp, string][] = [
   [/^\/admin\/(posts|categories|tags)/, 'posts'], [/^\/admin\/pages/, 'pages'], [/^\/admin\/comments/, 'comments'],
+  [/^\/admin\/(courses|orders)/, 'courses'], [/^\/admin\/media/, 'media'], [/^\/admin\/(customize|menus)/, 'appearance'],
   [/^\/admin\/users/, 'users'], [/^\/admin\/profile/, 'users'], [/^\/admin\/settings/, 'settings'],
 ];
 // Enlaces antiguos con almohadilla (#/…): se llevan a la pantalla nueva o al panel anterior
@@ -27,9 +28,10 @@ function fromHash(hash: string): string {
   const [p, q = ''] = hash.replace(/^#/, '').split('?');
   const qq = q ? '?' + q : '';
   const map: [RegExp, (m: RegExpMatchArray) => string][] = [
-    [/^\/?$/, () => '/admin'], [/^\/(posts|pages|categories|tags|comments|users|profile)$/, (m) => `/admin/${m[1]}`],
+    [/^\/?$/, () => '/admin'], [/^\/(posts|pages|categories|tags|comments|users|profile|media|menus|customize|courses|orders)$/, (m) => `/admin/${m[1]}`],
     [/^\/user-new$/, () => '/admin/users/new'], [/^\/user\/(\d+)$/, (m) => `/admin/users/${m[1]}`],
-    [/^\/settings\/(general|reading|discussion)$/, (m) => `/admin/settings/${m[1]}`],
+    [/^\/course-new$/, () => '/admin/courses/new'], [/^\/course\/(\d+)$/, (m) => `/admin/courses/${m[1]}`],
+    [/^\/settings\/(general|reading|discussion|payments)$/, (m) => `/admin/settings/${m[1]}`],
   ];
   for (const [re, to] of map) { const m = p.match(re); if (m) return to(m) + qq; }
   return legacy(p + qq);
@@ -146,8 +148,8 @@ function Frame({ children }: { children: ReactNode }) {
                 <div className="ab-menu">
                   <a href={legacy('/post-new')}><Icon name="posts" />Publicación</a>
                   {can('edit_pages') && <a href={legacy('/builder-new')}><Icon name="pages" />Página</a>}
-                  {can('manage_courses') && <a href={legacy('/course-new')}><Icon name="course" />Curso</a>}
-                  {can('upload') && <a href={legacy('/media?upload=1')}><Icon name="media" />Archivo</a>}
+                  {can('manage_courses') && <Link href="/admin/courses/new"><Icon name="course" />Curso</Link>}
+                  {can('upload') && <Link href="/admin/media?upload=1"><Icon name="media" />Archivo</Link>}
                   {can('manage_users') && <Link href="/admin/users/new"><Icon name="users" />Miembro</Link>}
                 </div>
               </div>
