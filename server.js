@@ -814,7 +814,7 @@ globalThis.__teducas = { D, U, S, C, T, TB, DEV, P: require('./lib/payments'), c
 
 // React sirve las páginas (GET). Los formularios (POST), la API, los webhooks, los archivos y las
 // secciones aún no migradas siguen en el código anterior. Esta lista se irá vaciando con la migración.
-const LEGACY_ONLY = /^\/(admin|login|logout|install|feed|preview|builder-frame|assets|uploads|api|registro|mi-cuenta|cursos|pago|pagos|webhooks|dev-login|favicon\.ico)(\/|$)/;
+const LEGACY_ONLY = /^\/(admin|login|logout|install|feed|preview|builder-frame|assets|uploads|api|pagos|webhooks|dev-login|favicon\.ico)(\/|$)/;
 let nextHandle = null;
 function servedByReact(req) {
   const p = req.url.split('?')[0];

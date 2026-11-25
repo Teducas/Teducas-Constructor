@@ -215,6 +215,8 @@ main { min-width: 0; }
 #studio-dock .owl { width: 22px; height: 22px; background: url(/assets/teducas-logo.webp) left center / auto 100% no-repeat; }
 #studio-dock form { margin: 0; }
 body.logged-in .site-footer, .logged-in .site-footer { padding-bottom: 90px; }
+/* La barra de sesión es siempre oscura: sus colores no dependen del modo claro/oscuro */
+#studio-dock { --text-2: #D6D3CB; --white: #FFFFFF; color-scheme: dark; }
 
 @media (max-width: 960px) {
   .site-content.has-sidebar { grid-template-columns: 1fr; }

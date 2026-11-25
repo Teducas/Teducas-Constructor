@@ -5,6 +5,8 @@ const config = {
   poweredByHeader: false,
   reactStrictMode: true,
   devIndicators: false,
+  // forbidden(): responde 403 con su propia página (lecciones de cursos sin inscripción)
+  experimental: { authInterrupts: true },
   // La carpeta public/ contiene los recursos del panel anterior; los sirve server.js en /assets
 };
 export default config;
