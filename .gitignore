@@ -11,8 +11,11 @@ uploads/
 *.p12
 seed.example.json
 
-# Dependencias y sistema
+# Dependencias, compilación y sistema
 node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
 npm-debug.log*
 .DS_Store
 Thumbs.db

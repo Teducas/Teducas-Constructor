@@ -4,12 +4,29 @@
   "description": "Teducas Studio: gestor de contenidos con constructor visual, cursos y pagos con Stripe y Square. Sin dependencias.",
   "main": "server.js",
   "private": true,
-  "engines": { "node": ">=22.5" },
+  "engines": {
+    "node": ">=22.5"
+  },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node -e \"process.env.NEXT_DEV='1';require('./server.js')\"",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "pretest": "next build",
     "dev:simulado": "node scripts/dev-simulado.js",
     "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/",
     "perf": "node --disable-warning=ExperimentalWarning tests/perf.js",
     "reset": "node -e \"require('fs').rmSync('data',{recursive:true,force:true});require('fs').rmSync('uploads',{recursive:true,force:true});console.log('Datos borrados')\""
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.10",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
   }
 }

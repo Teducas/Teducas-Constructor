@@ -214,7 +214,7 @@ main { min-width: 0; }
 #studio-dock .dock-brand { color: #FCB606; font-weight: 600; }
 #studio-dock .owl { width: 22px; height: 22px; background: url(/assets/teducas-logo.webp) left center / auto 100% no-repeat; }
 #studio-dock form { margin: 0; }
-body.logged-in .site-footer { padding-bottom: 90px; }
+body.logged-in .site-footer, .logged-in .site-footer { padding-bottom: 90px; }
 
 @media (max-width: 960px) {
   .site-content.has-sidebar { grid-template-columns: 1fr; }

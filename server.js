@@ -808,11 +808,50 @@ for (const p of D.all('SELECT id, author_id, content, builder FROM posts WHERE b
   } catch (e) { console.error('[constructor] no se pudo regenerar la página', p.id, e.message); }
 }
 
+// ---------- Vistas en React (Next.js) ----------
+// La lógica de negocio se comparte con las vistas de React a través de este objeto (mismo proceso, misma base de datos).
+globalThis.__teducas = { D, U, S, C, T, TB, DEV, P: require('./lib/payments'), currentUser, startSession, isSecure, cookieName: COOKIE };
+
+// React sirve las páginas (GET). Los formularios (POST), la API, los webhooks, los archivos y las
+// secciones aún no migradas siguen en el código anterior. Esta lista se irá vaciando con la migración.
+const LEGACY_ONLY = /^\/(admin|login|logout|install|feed|preview|builder-frame|assets|uploads|api|registro|mi-cuenta|cursos|pago|pagos|webhooks|dev-login|favicon\.ico)(\/|$)/;
+let nextHandle = null;
+function servedByReact(req) {
+  const p = req.url.split('?')[0];
+  if (p.startsWith('/_next/')) return true;
+  if (req.method !== 'GET' && req.method !== 'HEAD') return false;
+  return !LEGACY_ONLY.test(p);
+}
+async function handler(req, res) {
+  if (nextHandle && D.isInstalled() && servedByReact(req)) {
+    // Datos de la petición para las vistas de React (se sobrescriben siempre: el navegador no puede inyectarlos)
+    const u = new URL(req.url, 'http://localhost');
+    delete req.headers['x-teducas-cp']; delete req.headers['x-teducas-path'];
+    req.headers['x-teducas-path'] = u.pathname.replace(/\/+$/, '') || '/';
+    if (u.searchParams.get('_cp')) req.headers['x-teducas-cp'] = u.searchParams.get('_cp');
+    for (const [k, v] of Object.entries(S.securityHeaders(isSecure(req), { dev: process.env.NEXT_DEV === '1' }))) res.setHeader(k, v);
+    try { return await nextHandle(req, res); } catch (e) { console.error('[react]', e); if (!res.headersSent) return send(res, 500, '<h1>Error 500</h1>'); return; }
+  }
+  return app(req, res);
+}
+async function startReact() {
+  if (process.env.TEDUCAS_REACT === '0') return;
+  let next;
+  try { next = require('next'); } catch { return; } // Next.js no instalado: todo lo sirve el código anterior
+  const dev = process.env.NEXT_DEV === '1';
+  if (!dev && !fs.existsSync(path.join(__dirname, '.next', 'BUILD_ID'))) { console.warn('[react] Falta compilar las vistas de React (npm run build). Se usan las vistas anteriores.'); return; }
+  const nextApp = next({ dev, dir: __dirname, quiet: !dev });
+  await nextApp.prepare();
+  nextHandle = nextApp.getRequestHandler();
+}
+
 // HTTPS nativo si se indican TLS_CERT y TLS_KEY; si no, HTTP (para usar detrás de un proxy con TLS).
-const server = TLS ? https.createServer({ ...TLS, minVersion: 'TLSv1.2' }, app) : http.createServer(app);
+const server = TLS ? https.createServer({ ...TLS, minVersion: 'TLSv1.2' }, handler) : http.createServer(handler);
 server.headersTimeout = 20000;
 server.requestTimeout = 60000;
-server.listen(PORT, () => console.log(`Teducas en marcha → ${TLS ? 'https' : 'http'}://localhost:${PORT}  (panel: /admin)`));
+startReact()
+  .catch((e) => console.error('[react] No se pudo iniciar Next.js; se usan las vistas anteriores:', e.message))
+  .finally(() => server.listen(PORT, () => console.log(`Teducas en marcha → ${TLS ? 'https' : 'http'}://localhost:${PORT}  (panel: /admin)${nextHandle ? ' · vistas React activas' : ''}`)));
 if (TLS && process.env.HTTP_REDIRECT_PORT) {
   http.createServer((req, res) => { res.writeHead(301, { Location: `https://${String(req.headers.host || 'localhost').replace(/:\d+$/, '')}${PORT === 443 ? '' : ':' + PORT}${req.url}` }); res.end(); })
     .listen(Number(process.env.HTTP_REDIRECT_PORT));
