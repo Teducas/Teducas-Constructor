@@ -18,7 +18,7 @@ const BULK_MSG: Record<string, string> = { trash: 'movido(s) a la papelera', res
 export function PostList({ type, q }: { type: 'post' | 'page'; q: Q }) {
   const isPage = type === 'page';
   const L = isPage
-    ? { plural: 'Páginas', base: '/admin/pages', newHref: legacy('/builder-new'), one: 'página' }
+    ? { plural: 'Páginas', base: '/admin/pages', newHref: '/admin/builder/new', one: 'página' }
     : { plural: 'Publicaciones', base: '/admin/posts', newHref: legacy('/post-new'), one: 'publicación' };
   useDocumentTitle(L.plural);
   const { me, can } = useMe();
@@ -38,7 +38,7 @@ export function PostList({ type, q }: { type: 'post' | 'page'; q: Q }) {
   const link = (changes: Q) => qs(L.base, { ...q, page: '', ...changes });
   const sortLink = (col: string) => link({ orderby: col, order: q.orderby === col && q.order === 'asc' ? 'desc' : 'asc' });
   const sortCls = (col: string) => (q.orderby === col ? `sorted ${q.order === 'asc' ? 'asc' : 'desc'}` : 'sortable');
-  const editHref = (p: Row) => (isPage ? legacy(`/builder/${p.id}`) : legacy(`/post/${p.id}`));
+  const editHref = (p: Row) => (isPage ? `/admin/builder/${p.id}` : legacy(`/post/${p.id}`));
 
   async function bulk(ids: number[], action: string) {
     if (!ids.length || !action) return;
@@ -118,7 +118,7 @@ export function PostList({ type, q }: { type: 'post' | 'page'; q: Q }) {
                     {st && <> — <span className="post-state">{st}</span></>}{p.has_builder && <> <span className="post-state builder">Constructor</span></>}{p.sticky && <> — <span className="post-state">Fijada</span></>}</strong>
                   <div className="row-actions">
                     {inTrash ? <><a href="#" onClick={act('restore')}>Restaurar</a> | <a href="#" className="delete" onClick={act('delete')}>Borrar permanentemente</a></>
-                      : isPage ? <><a href={legacy(`/builder/${p.id}`)}><b>Editar con el constructor</b></a>{!p.has_builder && <> | <a href={legacy(`/page/${p.id}`)}>Editor de bloques</a></>} | <a href="#" className="delete" onClick={act('trash')}>Papelera</a> | <a href={p.link} target="_blank" rel="noopener">{p.status === 'publish' ? 'Ver' : 'Vista previa'}</a></>
+                      : isPage ? <><a href={`/admin/builder/${p.id}`}><b>Editar con el constructor</b></a>{!p.has_builder && <> | <a href={legacy(`/page/${p.id}`)}>Editor de bloques</a></>} | <a href="#" className="delete" onClick={act('trash')}>Papelera</a> | <a href={p.link} target="_blank" rel="noopener">{p.status === 'publish' ? 'Ver' : 'Vista previa'}</a></>
                         : <><a href={legacy(`/post/${p.id}`)}>Editar</a> | <a href="#" className="delete" onClick={act('trash')}>Papelera</a> | <a href={p.link} target="_blank" rel="noopener">{p.status === 'publish' ? 'Ver' : 'Vista previa'}</a></>}
                   </div>
                 </td>
