@@ -56,7 +56,7 @@ La horquilla depende sobre todo de la tarifa por hora: 25 US$/h (freelance en La
 | Monitorización | Uptime Kuma propio o un plan gratuito | 0 US$ |
 | **Total** | | **≈ 20 – 60 US$/mes** |
 
-El sistema no tiene dependencias ni licencias de pago: solo necesita Node.js.
+El sistema no tiene licencias de pago: solo necesita Node.js y tres paquetes libres (Next.js, React y React DOM, licencia MIT).
 
 ## 5. Comisiones de las pasarelas (orientativas)
 

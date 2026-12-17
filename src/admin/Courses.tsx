@@ -389,7 +389,7 @@ export function PaymentSettings({ q }: { q: Record<string, string | undefined> }
       <p className="description">Las credenciales se guardan <b>cifradas</b> y nunca se vuelven a mostrar. Los datos de las tarjetas no pasan por tu servidor: el alumno paga en la página segura de cada pasarela. Teducas no cobra comisión: solo se aplica la tarifa de cada proveedor.</p>
       <form className="pay-grid" autoComplete="off" onSubmit={submit}>
         <section className="card-box form-stack provider-box">
-          <div className="box-head"><h3><span className="prov-logo stripe">S</span>Stripe</h3>{(sc || s.stripe.secret_key_set) && toggle('stripe.enabled', 'Activado')}</div>
+          <div className="box-head"><h3><span className="prov-logo stripe" aria-hidden="true">S</span>Stripe</h3>{(sc || s.stripe.secret_key_set) && toggle('stripe.enabled', 'Activado')}</div>
           {sc ? <>
             <div className="connected-box"><span className="conn-dot" /><div><b>Conectado{sc.name ? ' a ' + sc.name : ''}</b><small>{sc.account_id} · {sc.livemode ? 'modo real' : 'modo de prueba'} · desde {fmtDate(sc.connected_at)}</small></div></div>
             <p className="muted small">Teducas no cobra comisión: solo se aplica la tarifa de Stripe.</p>
@@ -410,7 +410,7 @@ export function PaymentSettings({ q }: { q: Record<string, string | undefined> }
           </>}
         </section>
         <section className="card-box form-stack provider-box">
-          <div className="box-head"><h3><span className="prov-logo square">■</span>Square</h3>{(sqo || s.square.access_token_set) && toggle('square.enabled', 'Activado')}</div>
+          <div className="box-head"><h3><span className="prov-logo square" aria-hidden="true">■</span>Square</h3>{(sqo || s.square.access_token_set) && toggle('square.enabled', 'Activado')}</div>
           {sqo ? <>
             <div className="connected-box"><span className="conn-dot" /><div><b>Conectado{sqo.business_name ? ' a ' + sqo.business_name : ''}</b><small>{sqo.merchant_id || ''} · {sqo.environment === 'production' ? 'producción' : 'sandbox'} · desde {fmtDate(sqo.connected_at)}</small></div></div>
             <label>Ubicación que cobra<select value={String(form['square.oauth_location_id'] ?? sqo.location_id)} onChange={(e) => setF('square.oauth_location_id', e.target.value)}>{sqo.locations.map((l) => <option key={l.id} value={l.id}>{l.name} · {l.currency}</option>)}</select></label>

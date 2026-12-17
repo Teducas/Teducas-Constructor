@@ -1,7 +1,7 @@
 {
   "name": "teducas-studio",
   "version": "0.3.0",
-  "description": "Teducas Studio: gestor de contenidos con constructor visual, cursos y pagos con Stripe y Square. Sin dependencias.",
+  "description": "Teducas Studio: gestor de contenidos con constructor visual, cursos y pagos con Stripe y Square, en Next.js y React.",
   "main": "server.js",
   "private": true,
   "engines": {

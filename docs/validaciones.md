@@ -56,15 +56,17 @@ Prueba de carga (`npm run perf`) en un portátil Windows, 25 conexiones simultá
 
 | Escenario | Peticiones/s | p50 | p95 | p99 | Errores |
 |---|---:|---:|---:|---:|---:|
-| Portada (HTML) | 903 | 24,9 ms | 40,2 ms | 47,7 ms | 0 |
-| Catálogo de cursos | 1 483 | 18,1 ms | 24,7 ms | 31,4 ms | 0 |
-| Ficha de curso (12 lecciones) | 1 245 | 21,9 ms | 28,7 ms | 38,7 ms | 0 |
-| CSS estático (comprimido) | 10 321 | 2,5 ms | 2,7 ms | 3,4 ms | 0 |
-| API autenticada con JWT | 4 301 | 5,7 ms | 6,5 ms | 18,0 ms | 0 |
+| Portada (HTML, React) | 169 | 136,3 ms | 240,4 ms | 331,0 ms | 0 |
+| Catálogo de cursos (React) | 216 | 113,2 ms | 137,6 ms | 162,5 ms | 0 |
+| Ficha de curso (12 lecciones, React) | 193 | 127,9 ms | 147,5 ms | 157,7 ms | 0 |
+| CSS estático (comprimido) | 7 649 | 3,3 ms | 3,5 ms | 5,2 ms | 0 |
+| API autenticada con JWT | 4 232 | 5,7 ms | 6,2 ms | 19,2 ms | 0 |
+
+Medido el 17/12/2026 tras la migración a Next.js. Antes, con HTML generado a mano, la portada daba 903 peticiones/s (p95 40 ms): renderizar con React en el servidor cuesta unas 5 veces más por página. Mejora futura si hace falta: caché de las páginas públicas (ISR de Next.js).
 
 Optimizaciones aplicadas: compresión Brotli/gzip, `ETag` y respuestas 304, caché en memoria de los recursos comprimidos, imágenes con `loading="lazy"`, SQLite en modo WAL con índices, y el HTML del constructor se genera al guardar y no en cada visita.
 
-**Conclusión:** a 900 peticiones/s, un solo proceso aguanta con holgura el tráfico de una academia pequeña o mediana (varios miles de visitas al día). Los vídeos deben alojarse fuera (YouTube, Vimeo, Bunny) para no cargar el servidor.
+**Conclusión:** a unas 170–200 páginas/s (más de 14 millones al día), un solo proceso aguanta con holgura el tráfico de una academia pequeña o mediana (varios miles de visitas al día). Los vídeos deben alojarse fuera (YouTube, Vimeo, Bunny) para no cargar el servidor.
 
 ## 4. Usabilidad y experiencia de usuario
 
