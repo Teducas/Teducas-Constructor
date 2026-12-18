@@ -11,6 +11,7 @@ const U = require('./lib/util');
 const T = require('./lib/theme');
 const S = require('./lib/security');
 const C = require('./lib/courses');
+const H = require('./lib/hub');
 const DEV = require('./lib/devlogin');
 const TB = require('./public/builder-render');
 
@@ -774,6 +775,11 @@ async function app(req, res) {
     if (req.method === 'POST' && (url.pathname === '/webhooks/stripe' || url.pathname === '/webhooks/square')) {
       return await C.handleWebhook(req, res, url.pathname.split('/')[2], { readBody, json });
     }
+    if (req.method === 'POST' && (url.pathname === '/webhooks/hub/stripe' || url.pathname === '/webhooks/hub/square')) {
+      return await C.handleWebhook(req, res, url.pathname.split('/')[3], { readBody, json }, true);
+    }
+    // Servicio central Teducas Connect (solo responde si este servidor tiene credenciales de plataforma)
+    if (await H.handle(req, res, url, { redirect, json, readBody }, C.baseUrl(req))) return;
     // Cursos, área del alumno, registro y pagos
     if (await C.handle(req, res, url, user, { send, redirect, json, readForm, readBody, startSession })) return;
     // Panel anterior: se sirve en /admin/clasico mientras dura la migración (y en /admin si React no está compilado)
@@ -815,7 +821,7 @@ globalThis.__teducas = { D, U, S, C, T, TB, DEV, P: require('./lib/payments'), c
 
 // React sirve las páginas (GET). Los formularios (POST), la API, los webhooks, los archivos y las
 // secciones aún no migradas siguen en el código anterior. Esta lista se irá vaciando con la migración.
-const LEGACY_ONLY = /^\/(admin\/clasico|login|logout|install|feed|preview|builder-frame|assets|uploads|api|pagos|webhooks|dev-login|favicon\.ico)(\/|$)/;
+const LEGACY_ONLY = /^\/(admin\/clasico|login|logout|install|feed|preview|builder-frame|assets|uploads|api|pagos|webhooks|connect|dev-login|favicon\.ico)(\/|$)/;
 let nextHandle = null;
 function servedByReact(req) {
   const p = req.url.split('?')[0];

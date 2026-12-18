@@ -8,8 +8,8 @@
     "node": ">=22.5"
   },
   "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning server.js",
-    "dev": "node -e \"process.env.NEXT_DEV='1';require('./server.js')\"",
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --env-file-if-exists=.env -e \"process.env.NEXT_DEV='1';require('./server.js')\"",
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "pretest": "next build",

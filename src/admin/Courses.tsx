@@ -21,7 +21,7 @@ type PaySettings = {
   stripe: { enabled: boolean; publishable_key: string; secret_key_set: boolean; secret_key_hint?: string; webhook_secret_set: boolean; webhook_secret_hint?: string; connect: null | { account_id: string; name?: string; livemode: boolean; connected_at: string } };
   square: { enabled: boolean; environment: string; location_id: string; access_token_set: boolean; access_token_hint?: string; webhook_signature_key_set: boolean; webhook_signature_key_hint?: string;
     oauth: null | { merchant_id?: string; business_name?: string; environment: string; connected_at: string; location_id: string; locations: { id: string; name: string; currency: string }[] } };
-  demo: { enabled: boolean }; platform: { stripe_ready: boolean; square_ready: boolean };
+  demo: { enabled: boolean }; platform: { stripe_ready: boolean; square_ready: boolean; via_hub: boolean };
 };
 
 // ================= listado de cursos =================
@@ -439,7 +439,8 @@ export function PaymentSettings({ q }: { q: Record<string, string | undefined> }
         </section>
         <div className="pay-actions"><button className="button button-primary button-large">Guardar ajustes de pago</button></div>
       </form>
-      <details className="platform-help"><summary>Datos para configurar la plataforma Teducas (solo una vez, por el equipo técnico)</summary>
+      {/* Solo en el servidor central Teducas Connect; las webs de clientes no necesitan configurar nada */}
+      {!s.platform.via_hub && <details className="platform-help"><summary>Datos para configurar la plataforma Teducas (solo una vez, por el equipo técnico)</summary>
         <div className="form-stack">
           <p>Para activar los botones «Conectar», el servidor necesita las credenciales de plataforma de Teducas como variables de entorno:</p>
           <ul>
@@ -450,7 +451,7 @@ export function PaymentSettings({ q }: { q: Record<string, string | undefined> }
           <label>URL de redirección para Square OAuth<CopyField value={`${origin}/pagos/conectar/square/vuelta`} /></label>
           <label>URL del webhook de plataforma (Stripe: eventos de cuentas conectadas · Square: webhook de la aplicación)<CopyField value={`${origin}/webhooks/stripe`} /></label>
         </div>
-      </details>
+      </details>}
     </div>
   );
 }

@@ -4,7 +4,7 @@
     {
       "name": "prensa",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["--disable-warning=ExperimentalWarning", "server.js"],
+      "runtimeArgs": ["--env-file-if-exists=.env", "--disable-warning=ExperimentalWarning", "server.js"],
       "port": 8080
     },
     {
