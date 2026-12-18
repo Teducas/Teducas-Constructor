@@ -60,7 +60,23 @@ export function Shell({ opts, user, path, children, className = '', editLink, fu
           <div className="wrap header-inner">
             <a className="brand" href="/">{showLogo ? <img className="brand-logo" src="/assets/teducas-logo.webp" alt={opts.blogname} /> : <span className="site-title">{opts.blogname}</span>}</a>
             <nav className="primary-nav" aria-label="Principal"><NavToggle /><ul className="menu"><MenuItems items={items} current={path} /></ul></nav>
-            <ThemeToggle />
+            <div className="header-actions">
+              <ThemeToggle />
+              {user ? (
+                <>
+                  {can(user, 'edit_posts') && <a className="header-link" href="/admin">Panel</a>}
+                  <a className="header-account" href="/mi-cuenta" title="Mis cursos y compras">
+                    <span className="avatar" aria-hidden="true">{(user.display_name || user.login).trim().charAt(0).toUpperCase()}</span>
+                    <span>Mi cuenta</span>
+                  </a>
+                </>
+              ) : (
+                <>
+                  <a className="header-link" href={`/login?redirect_to=${encodeURIComponent(path)}`}>Iniciar sesión</a>
+                  <a className="btn btn-sm" href="/registro">Crear cuenta</a>
+                </>
+              )}
+            </div>
           </div>
         </header>
       )}

@@ -185,7 +185,7 @@ function loginPage(error = '', redirectTo = '/admin', info = '', req = null, use
     <label class="check"><input type="checkbox" name="remember" value="1"> Mantener la sesión iniciada</label>
     <button class="button button-primary button-large" type="submit">Entrar</button>
     <input type="hidden" name="redirect_to" value="${U.esc(redirectTo)}">
-  </form>${dev}<p class="auth-back"><a href="/">← Volver a ${U.esc(D.getOption('blogname'))}</a></p>`);
+  </form><p class="auth-sub">¿No tienes cuenta? <a href="/registro${redirectTo && redirectTo !== '/admin' ? `?redirect=${encodeURIComponent(redirectTo)}` : ''}">Crear cuenta</a></p>${dev}<p class="auth-back"><a href="/">← Volver a ${U.esc(D.getOption('blogname'))}</a></p>`);
 }
 function installPage(error = '') {
   return authPage('Primeros pasos', `<h1 class="auth-h">Empecemos</h1><p class="auth-sub">Dos minutos y tu sitio estará listo para publicar.</p>
